@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>AMIRR — AI Video Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#090a10;--panel:#11131d;--panel2:#171a27;--line:#292d40;--muted:#969bb0;--text:#f5f6fc;--purple:#9b7bff;--cyan:#69d8e8;--green:#64d6a4;--red:#ff7185;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292044 0,transparent 38%),radial-gradient(ellipse at 0% 55%,#10232c 0,transparent 30%),var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:900;letter-spacing:1px;font-size:20px;direction:ltr}.brand span{color:var(--purple)}nav{display:flex;gap:26px}nav a{color:#c6c8d5;text-decoration:none;font-size:13px}nav a:hover{color:white}.btn{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,var(--purple),#7253dc);color:white;font-weight:700;box-shadow:0 8px 26px #8a69ff30}.btn.ghost{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}.btn.small{padding:9px 13px;font-size:12px}.hero{padding:86px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #9b7bff55;background:#9b7bff13;color:#c8b9ff;padding:8px 13px;border-radius:30px;font-size:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1{font-size:clamp(36px,5vw,62px);line-height:1.35;margin:22px 0 15px;font-weight:900}h1 em{font-style:normal;color:var(--purple)}.lead{color:#b5b8c9;line-height:2.1;max-width:520px;font-size:15px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.hero-art{position:relative;min-height:360px;border:1px solid #ffffff1a;border-radius:30px;background:linear-gradient(145deg,#222038,#111722 65%,#0b1018);overflow:hidden;padding:18px;box-shadow:0 30px 90px #0008}.hero-art:before{content:"";position:absolute;width:280px;height:280px;background:#916aff55;filter:blur(80px);top:10px;right:20px}.screen{position:relative;height:320px;border-radius:20px;border:1px solid #ffffff20;background:linear-gradient(135deg,#2a2144,#121c2c);overflow:hidden;display:flex;align-items:center;justify-content:center}.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff10 50%,transparent 70%)}.play{width:76px;height:76px;border-radius:50%;background:#ffffff22;border:1px solid #ffffff66;display:grid;place-items:center;font-size:26px;backdrop-filter:blur(15px)}.floating{position:absolute;bottom:18px;right:18px;left:18px;display:flex;justify-content:space-between;align-items:center;background:#0b0d17c9;border:1px solid #ffffff20;border-radius:15px;padding:13px 16px;backdrop-filter:blur(15px);font-size:12px}.section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}.section h2{font-size:27px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#ffffff08;color:#c4c7d5;border-radius:30px;padding:8px 14px;font-size:12px}.filter.active{background:#9b7bff24;border-color:#9b7bff88;color:#d9ceff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.work{border:1px solid var(--line);background:linear-gradient(160deg,#171a28,#10121b);border-radius:20px;overflow:hidden;transition:.25s}.work:hover{transform:translateY(-5px);border-color:#8e75e877}.thumb{height:190px;background:linear-gradient(135deg,#34264f,#172b3c);display:grid;place-items:center;position:relative;overflow:hidden}.thumb video{width:100%;height:100%;object-fit:cover}.thumb .symbol{font-size:44px;opacity:.8}.tag{position:absolute;top:12px;right:12px;background:#080a12b8;border:1px solid #ffffff2a;padding:5px 10px;border-radius:30px;font-size:10px}.work-info{padding:16px}.work-info h3{font-size:15px;margin:0 0 7px}.work-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.service{padding:22px;border:1px solid var(--line);border-radius:20px;background:#ffffff08}.service .ico{font-size:25px}.service h3{font-size:15px}.service p{font-size:12px;color:var(--muted);line-height:1.9}.contact{border:1px solid #9b7bff44;border-radius:26px;padding:32px;background:linear-gradient(120deg,#211a37,#121a25);display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{margin:0 0 8px}.contact p{color:#b9bbcb;margin:0;font-size:13px}footer{padding:30px 0;color:#777d91;font-size:12px;border-top:1px solid #ffffff12;margin-top:60px}.admin-fab{position:fixed;bottom:18px;left:18px;z-index:8;border-radius:50px;padding:11px 15px;background:#171a27;border:1px solid #ffffff2b;color:#ddd;font-size:12px}.modal{position:fixed;inset:0;background:#05060bd9;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(10px)}.modal.show{display:flex}.dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:#121522;border:1px solid #ffffff24;border-radius:24px;padding:24px;box-shadow:0 30px 100px #000b}.dialog h2{margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#b7bbcd}.field input,.field textarea,.field select{width:100%;background:#090c15;border:1px solid #34394d;border-radius:12px;color:white;padding:12px;outline:none}.field textarea{min-height:95px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:var(--muted);font-size:11px;line-height:1.8}.admin-layout{display:grid;grid-template-columns:180px 1fr;gap:20px}.side{border-left:1px solid var(--line);padding-left:14px}.side button{display:block;width:100%;text-align:right;margin:5px 0;background:transparent;color:#b9bdcf;border:0;border-radius:10px;padding:11px}.side button.active{background:#9b7bff22;color:#d8ccff}.admin-main{min-width:0}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#ffffff08;border:1px solid var(--line);padding:15px;border-radius:15px}.stat b{font-size:24px;display:block}.stat span{color:var(--muted);font-size:11px}.admin-list{display:grid;gap:9px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px}.admin-item strong{font-size:13px}.admin-item small{display:block;color:var(--muted);font-size:11px}.danger{color:#ff8796;border:1px solid #ff718544;background:#ff718510;border-radius:9px;padding:7px 10px;font-size:11px}.hidden{display:none!important}.empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:18px;font-size:13px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:55px 0 40px;gap:28px}.hero-art{min-height:260px}.screen{height:230px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.contact{align-items:start;flex-direction:column}.admin-layout{grid-template-columns:1fr}.side{display:flex;gap:5px;border:0;padding:0;overflow:auto}.side button{white-space:nowrap;width:auto}.statgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.thumb{height:210px}.row{grid-template-columns:1fr}.dialog{padding:18px}.stat{padding:10px}.stat b{font-size:19px}}
+
+/* Responsive polish: desktop, laptop, tablet and mobile */
+html{overflow-x:hidden;scroll-padding-top:24px}
+body{min-width:320px;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+.wrap{width:min(1240px,calc(100% - 48px))}
+.top{gap:18px}
+.top>.btn{flex:0 0 auto}
+nav{gap:clamp(14px,2vw,28px)}
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.hero>div,.admin-main,.dialog{min-width:0}
+.grid,.services{min-width:0}
+.work,.service{min-width:0}
+.work-info,.service{overflow-wrap:anywhere}
+button,.btn{touch-action:manipulation}
+@media(min-width:1500px){
+  .wrap{width:min(1360px,calc(100% - 80px))}
+  .hero{gap:64px;padding-top:104px;padding-bottom:88px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .thumb{height:220px}
+}
+@media(max-width:1024px){
+  .wrap{width:calc(100% - 40px)}
+  nav{gap:14px}
+  nav a{font-size:12px}
+  .hero{gap:28px;padding-top:68px}
+  .hero-art{min-height:320px}
+  .screen{height:280px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .top{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}
+  .brand{font-size:18px}
+  .top>.btn{padding:9px 12px;font-size:11px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:46px 0 34px;gap:24px}
+  .hero>div:first-child{max-width:680px}
+  h1{font-size:clamp(34px,8vw,50px)}
+  .lead{font-size:14px}
+  .hero-art{min-height:250px;border-radius:24px}
+  .screen{height:220px}
+  .section{padding:36px 0}
+  .section h2{font-size:23px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service{padding:18px}
+  .contact{padding:24px}
+  .admin-fab{bottom:calc(14px + env(safe-area-inset-bottom));left:12px}
+  .modal{padding:12px;align-items:flex-end}
+  .dialog{width:100%;max-height:92dvh;border-radius:22px 22px 14px 14px;padding:20px}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 28px)}
+  .top{gap:10px}
+  .top>.btn{font-size:10px;padding:9px 10px}
+  .hero{padding-top:38px}
+  .hero-art{padding:12px;min-height:220px}
+  .screen{height:190px}
+  .floating{right:10px;left:10px;bottom:10px;padding:10px 12px;font-size:10px}
+  .actions{gap:9px}
+  .actions .btn{flex:1 1 auto;text-align:center;padding:11px 12px;font-size:12px}
+  .grid,.services{grid-template-columns:minmax(0,1fr)}
+  .thumb{height:auto;aspect-ratio:16/9}
+  .section-head{gap:14px}
+  .filters{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px;scrollbar-width:thin}
+  .filter{white-space:nowrap;flex:0 0 auto}
+  .contact{padding:20px;gap:16px}
+  .contact .btn{width:100%}
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .admin-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .side{max-width:100%;padding-bottom:5px;scrollbar-width:thin}
+  .side button{flex:0 0 auto}
+  .statgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .stat{padding:9px 7px;min-width:0}
+  .stat b{font-size:18px;overflow-wrap:anywhere}
+  .stat span{font-size:9px}
+  .admin-item{align-items:flex-start;flex-wrap:wrap}
+  .admin-item>div{min-width:0;flex:1 1 160px}
+  .dialog{padding:17px}
+  .field input,.field textarea,.field select{font-size:16px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .brand{font-size:16px}
+  .top>.btn{font-size:9px;padding:8px}
+  h1{font-size:32px}
+  .statgrid{grid-template-columns:1fr}
+  .stat{display:flex;justify-content:space-between;align-items:center}
+  .stat b{font-size:17px}
+  .admin-fab{font-size:11px;padding:10px 12px}
+}
+@media(hover:none){
+  .work:hover{transform:none}
+}
+
+
+/* Show the complete portfolio video without cropping; preserve its own aspect ratio. */
+.thumb.has-video{
+  display:block;
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  background:#05060a;
+  overflow:hidden;
+}
+.thumb.has-video video{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:75vh;
+  object-fit:contain;
+  background:#05060a;
+}
+@media(max-width:760px){
+  .thumb.has-video{height:auto;aspect-ratio:auto}
+  .thumb.has-video video{height:auto;max-height:70vh;object-fit:contain}
+}
+
+
+/* AMIRR STUDIO — refined editorial art direction */
+:root{
+  --bg:#101112;--panel:#181a1b;--panel2:#202223;--line:#303334;
+  --muted:#a3a5a2;--text:#f1f0eb;--purple:#c4a47b;--cyan:#c4a47b;
+  --green:#a7b49b;--radius:14px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -35%,#29251f 0,transparent 48%),
+    #101112;
+  color:var(--text);
+}
+.wrap{width:min(1220px,calc(100% - 56px))}
+.top{
+  height:82px;border-bottom:1px solid #ffffff16;
+  position:relative;z-index:2;
+}
+.brand{font-size:18px;letter-spacing:1.7px}
+.brand span{color:#c4a47b}
+nav a{font-size:13px;color:#c4c3bd;transition:color .2s}
+nav a:hover{color:#d7b990}
+.btn{
+  border-radius:9px;padding:12px 18px;
+  background:#c4a47b;color:#171513;box-shadow:none;
+  transition:transform .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);background:#d3b58f}
+.btn.ghost{background:transparent;border:1px solid #55504a;color:#e9e3d9}
+.btn.small{padding:10px 15px}
+.section{padding:54px 0}
+#works{padding-top:52px}
+.section-head{align-items:end;margin-bottom:26px}
+.section h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px}
+.sub{font-size:13px;color:#a5a49e;line-height:1.9}
+.filters{gap:7px}
+.filter{
+  border:1px solid #383a38;background:transparent;color:#b9b9b2;
+  border-radius:8px;padding:8px 13px;transition:.2s;
+}
+.filter:hover{border-color:#9a8061;color:#eee8df}
+.filter.active{background:#c4a47b;color:#171513;border-color:#c4a47b}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{
+  border:1px solid #303231;background:#171919;border-radius:13px;
+  transition:border-color .22s,transform .22s;
+}
+.work:hover{transform:translateY(-3px);border-color:#8b775f}
+.thumb{background:#080909}
+.thumb.has-video{border-bottom:1px solid #303231}
+.tag{
+  top:11px;right:11px;background:#111312e8;border:1px solid #ffffff24;
+  border-radius:6px;padding:5px 9px;color:#e4d3bd;
+}
+.work-info{padding:17px 18px 19px}
+.work-info h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.work-info p{font-size:12px;line-height:2;color:#a5a6a0}
+.services{gap:14px}
+.service{
+  border:1px solid #303231;border-radius:13px;background:#171919;
+  padding:23px;transition:border-color .2s,transform .2s;
+}
+.service:hover{border-color:#78664f;transform:translateY(-2px)}
+.service .ico{color:#c4a47b}
+.service h3{font-size:15px}
+.service p{color:#aaa9a2;line-height:2}
+.contact{
+  border:1px solid #665744;border-radius:15px;padding:32px;
+  background:linear-gradient(110deg,#24211d,#191a19);
+}
+.contact .btn{background:#c4a47b}.social-contact{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.social-contact .btn{background:#ffffff0b!important;border:1px solid #ffffff2b!important;color:#f1e7d8!important;box-shadow:none!important}
+footer{border-color:#ffffff18;color:#898b86}
+.admin-fab{
+  background:#20211f;border:1px solid #655744;color:#e5d6c2;
+  box-shadow:0 8px 24px #0005;
+}
+.dialog{background:#191b1a;border-color:#454541}
+.field input,.field textarea,.field select{background:#101211;border-color:#414440}
+.side button.active{background:#c4a47b20;color:#e5c9a7}
+@media(min-width:1500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 34px)}
+  .top{height:auto;min-height:72px}
+  #works{padding-top:34px}
+  .section{padding:38px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 28px)}
+  .top{gap:10px}
+  .brand{font-size:16px}
+  .grid,.services{grid-template-columns:1fr}
+  .section-head{margin-bottom:19px}
+  .filters{padding-bottom:6px}
+  .work-info{padding:15px}
+}
+
+
+/* Professional studio admin workspace */
+#adminModal{padding:14px;align-items:center}
+#adminModal .dialog{
+  width:min(1120px,100%);max-height:94vh;padding:0;overflow:auto;
+  border:1px solid #49443b;border-radius:18px;background:#111312;
+}
+.admin-shell{padding:26px 30px 20px;color:#eeeae2}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:19px;border-bottom:1px solid #ffffff16}
+.admin-brand{display:flex;align-items:center;gap:12px}
+.admin-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#c4a47b;color:#171512;font-weight:900;font-size:20px}
+.admin-brand strong{display:block;font-size:12px;letter-spacing:2px}
+.admin-brand span{display:block;color:#999990;font-size:10px;margin-top:4px}
+.admin-top-actions{display:flex;align-items:center;gap:10px}
+.admin-live{font-size:10px;color:#aab99e;display:flex;align-items:center;gap:7px}
+.admin-live i{width:7px;height:7px;border-radius:50%;background:#9bb48b;box-shadow:0 0 12px #9bb48b}
+.admin-icon-btn{width:34px;height:34px;border:1px solid #454640;border-radius:8px;background:#1a1c1b;color:#ddd;font-size:22px;line-height:1}
+.admin-welcome{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:27px 0 20px}
+.admin-kicker{font-size:9px;letter-spacing:2px;color:#b99a73;font-weight:700}
+.admin-welcome h2{font-size:25px;margin:7px 0 5px}
+.admin-welcome p,.admin-section-head p{margin:0;color:#969891;font-size:11px;line-height:1.8}
+.admin-date{color:#a4a49d;font-size:11px}
+.admin-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:22px}
+.admin-stat{position:relative;padding:15px 16px;background:linear-gradient(145deg,#1d201e,#171918);border:1px solid #343834;border-radius:11px;min-width:0}
+.admin-stat-icon{position:absolute;left:14px;top:13px;color:#c4a47b;font-size:18px}
+.admin-stat small{display:block;color:#a6a69e;font-size:10px}
+.admin-stat b{display:block;font-size:25px;margin:8px 0 2px;color:#f1eee7}
+.admin-stat em{font-style:normal;font-size:9px;color:#858982}
+.admin-stat .admin-online{font-size:18px;color:#a9c397}
+.admin-workspace{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;min-height:340px}
+.admin-sidebar{border-left:1px solid #303430;padding-left:14px;display:flex;flex-direction:column;gap:5px}
+.admin-nav-label{font-size:9px;color:#777c74;letter-spacing:1px;padding:5px 11px 8px}
+.admin-nav{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;border-radius:8px;background:transparent;color:#b9bcb4;padding:11px 12px;font-size:11px;cursor:pointer}
+.admin-nav>span{width:18px;text-align:center;color:#c4a47b;font-size:16px}
+.admin-nav i{font-style:normal;margin-right:auto;font-size:9px;color:#9b9e96;background:#292d29;padding:3px 7px;border-radius:20px}
+.admin-nav.active{background:#c4a47b1c;color:#e8d2b5}
+.admin-nav-spaced{margin-top:16px}
+.admin-sidebar-note{margin-top:auto;padding:14px 10px;border-top:1px solid #303430}
+.admin-sidebar-note b{display:block;font-size:10px;letter-spacing:1px;color:#c5a780}
+.admin-sidebar-note small{display:block;font-size:8px;color:#72776f;margin-top:5px}
+.admin-main{min-width:0}
+.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 17px}
+.admin-section-head h3{font-size:18px;margin:5px 0}
+.admin-count{border:1px solid #494236;color:#d2b58e;border-radius:20px;padding:6px 10px;font-size:10px;white-space:nowrap}
+.admin-primary{background:#c4a47b!important;color:#171512!important;border:0!important;border-radius:8px!important;font-size:11px!important}
+.admin-overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.admin-panel-card,.admin-upload-card,.admin-security-card{background:#191c1a;border:1px solid #343934;border-radius:11px;padding:17px}
+.admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.admin-card-head b{display:block;font-size:12px}
+.admin-card-head small{display:block;color:#8e938a;font-size:9px;margin-top:5px}
+.admin-text-btn{border:0;background:transparent;color:#c4a47b;font-size:10px;white-space:nowrap}
+.admin-recent{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff0d;min-width:0}
+.admin-recent-thumb,.admin-inbox-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:8px;background:#2a2924;color:#c4a47b}
+.admin-recent>div{min-width:0;flex:1}
+.admin-recent b{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-recent small{display:block;color:#92968e;font-size:9px;margin-top:4px}
+.admin-recent-status{font-size:8px;color:#a8bb98;white-space:nowrap}
+.admin-category-row{padding:9px 0;border-top:1px solid #ffffff0d}
+.admin-category-row>div:first-child{display:flex;justify-content:space-between;font-size:10px;color:#c8c9c2}
+.admin-category-row b{color:#c4a47b}
+.admin-meter{height:4px;background:#30342f;border-radius:10px;margin-top:8px;overflow:hidden}
+.admin-meter i{display:block;height:100%;background:#b99a73;border-radius:10px}
+.admin-inbox-card{margin-top:12px}
+.admin-empty{padding:20px 10px;text-align:center;border:1px dashed #3a3f39;border-radius:9px;color:#898e85;font-size:10px;line-height:1.9}
+.admin-upload-card{margin-bottom:24px}
+.admin-upload-title{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid #ffffff12;margin-bottom:15px}
+.admin-upload-title>span{width:34px;height:34px;border-radius:9px;background:#c4a47b20;color:#c4a47b;display:grid;place-items:center;font-size:20px}
+.admin-upload-title b{display:block;font-size:12px}
+.admin-upload-title small{display:block;color:#92968e;font-size:9px;margin-top:4px}
+.admin-upload-form .field{margin:10px 0}
+.admin-upload-form .field label,.admin-security-card .field label{font-size:10px;color:#b9bcb3}
+.admin-upload-form .field input,.admin-upload-form .field textarea,.admin-upload-form .field select,.admin-security-card .field input{background:#111412;border:1px solid #3a403a;border-radius:8px;font-size:11px;padding:11px;color:#f1eee7}
+.admin-upload-form .field textarea{min-height:70px}
+.admin-file-drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:20px 12px;border:1px dashed #76674f;border-radius:9px;background:#c4a47b08;text-align:center;cursor:pointer}
+.admin-file-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.admin-file-icon{font-size:23px;color:#c4a47b}
+.admin-file-drop b{font-size:11px;color:#e8e1d6}
+.admin-file-drop small,.admin-file-drop em{font-size:9px;color:#8f948b;font-style:normal}
+.admin-file-drop em{color:#c4a47b}
+.admin-form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
+.admin-form-actions>span{font-size:9px;color:#898e85}
+.admin-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.admin-list-heading h3{font-size:15px;margin:0 0 4px}
+.admin-list-heading p{font-size:9px;color:#8d928a;margin:0}
+.admin-search{display:flex;align-items:center;gap:7px;border:1px solid #3b403a;background:#171a18;border-radius:8px;padding:0 10px;color:#c4a47b}
+.admin-search input{width:140px;border:0;outline:0;background:transparent;color:#eee;padding:9px 0;font-size:10px}
+.admin-project-row{display:flex;align-items:center;gap:11px;padding:11px;background:#191c1a;border:1px solid #343934;border-radius:9px}
+.admin-project-preview{width:38px;height:34px;display:grid;place-items:center;background:#2b2b25;color:#c4a47b;border-radius:7px;flex:0 0 38px}
+.admin-project-info{min-width:0;flex:1}
+.admin-project-info b{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-project-info small{display:block;color:#8f948b;font-size:9px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-project-badge{font-size:8px;color:#a8bb98;border:1px solid #71876555;padding:4px 7px;border-radius:20px;white-space:nowrap}
+.admin-order-card{padding:15px;background:#191c1a;border:1px solid #343934;border-radius:10px;margin-bottom:10px}
+.admin-order-top{display:flex;justify-content:space-between;gap:12px}
+.admin-order-top b{display:block;font-size:12px}
+.admin-order-top span{display:block;color:#c4a47b;font-size:10px;margin-top:4px}
+.admin-order-top small,.admin-order-contact{font-size:9px;color:#9a9e95}
+.admin-order-contact{margin:12px 0 6px}
+.admin-order-card p{font-size:10px;line-height:1.9;color:#c4c6bd}
+.admin-order-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.admin-order-meta span{font-size:9px;color:#a2a69d;background:#222622;padding:6px 8px;border-radius:6px}
+.admin-security-card{max-width:560px;padding:22px}
+.admin-security-symbol{font-size:27px;color:#c4a47b}
+.admin-security-card h4{font-size:14px;margin:8px 0}
+.admin-security-card>p{font-size:10px;color:#969b91;margin:0 0 15px}
+.admin-security-card .field{margin:12px 0}
+.admin-warning{max-width:560px;margin-top:12px;padding:12px;border:1px solid #78644255;border-radius:8px;background:#c4a47b0b;color:#c4b18e;font-size:9px;line-height:1.9}
+.admin-footnote{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:13px;border-top:1px solid #ffffff13;color:#777d74;font-size:8px}
+.admin-footnote span:first-child{color:#a8bb98;white-space:nowrap}
+#adminModal .field input:focus,#adminModal .field textarea:focus,#adminModal .field select:focus{border-color:#b99a73;box-shadow:0 0 0 2px #c4a47b16}
+@media(max-width:800px){
+  #adminModal{padding:8px}
+  #adminModal .dialog{max-height:96vh;border-radius:13px}
+  .admin-shell{padding:17px}
+  .admin-workspace{grid-template-columns:1fr;gap:13px}
+  .admin-sidebar{border:0;padding:0;display:flex;flex-direction:row;overflow:auto;gap:5px}
+  .admin-nav-label,.admin-sidebar-note{display:none}
+  .admin-nav{width:auto;white-space:nowrap;flex:0 0 auto;padding:9px 11px}
+  .admin-nav-spaced{display:none}
+  .admin-overview-grid{grid-template-columns:1fr}
+  .admin-statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-sidebar{padding-bottom:4px}
+}
+@media(max-width:520px){
+  .admin-shell{padding:13px}
+  .admin-topbar{align-items:flex-start}
+  .admin-brand strong{font-size:10px}
+  .admin-top-actions{gap:6px}
+  .admin-live{display:none}
+  .admin-welcome{align-items:flex-start;flex-direction:column;padding:20px 0 15px}
+  .admin-welcome h2{font-size:21px}
+  .admin-date{font-size:9px}
+  .admin-stat{padding:12px}
+  .admin-stat b{font-size:21px}
+  .admin-stat-icon{left:10px;top:10px}
+  .admin-section-head{align-items:flex-start;flex-direction:column}
+  .admin-form-actions,.admin-list-heading{align-items:stretch;flex-direction:column}
+  .admin-search input{width:100%}
+  .admin-search{width:100%}
+  .admin-project-row{gap:8px}
+  .admin-project-badge{display:none}
+  .admin-footnote{flex-direction:column}
+  .admin-security-card{padding:15px}
+}
+
+</style></head>
+<body>
+<header class="wrap top"><div class="brand">AMIRR<span>.</span> STUDIO</div><nav><a href="#works">نمونه‌کارها</a><a href="#services">خدمات</a><a href="#about">درباره من</a><a href="#contact">تماس</a></nav><a class="btn small" href="#contact">ثبت سفارش پروژه</a></header>
+<main>
+
+<section class="wrap section" id="works"><div class="section-head"><div><h2>نمونه‌کارها</h2><div class="sub">منتخبی از پروژه‌های تولید و تدوین؛ هر ویدیو با هدف و روایت خودش</div></div><div class="filters" id="filters"><button class="filter active" data-cat="همه">همه</button><button class="filter" data-cat="تبلیغاتی">تبلیغاتی</button><button class="filter" data-cat="سینمایی">سینمایی</button><button class="filter" data-cat="شبکه‌های اجتماعی">شبکه‌های اجتماعی</button><button class="filter" data-cat="هوش مصنوعی">هوش مصنوعی</button><button class="filter" data-cat="موشن گرافی">موشن گرافی</button></div></div><div class="grid" id="workGrid"></div></section>
+<section class="wrap section" id="services"><div class="section-head"><div><h2>چه کاری انجام می‌دهم؟</h2><div class="sub">از ایده اولیه تا خروجی نهایی</div></div></div><div class="services"><article class="service"><div class="ico">✦</div><h3>تولید ویدیو با هوش مصنوعی</h3><p>تبدیل ایده و سناریو به تصاویر و ویدیوهای خلاقانه و چشم‌گیر.</p></article><article class="service"><div class="ico">◈</div><h3>تدوین ویدیو</h3><p>تدوین حرفه‌ای، اصلاح رنگ، ریتم، صداگذاری و آماده‌سازی خروجی.</p></article><article class="service"><div class="ico">▣</div><h3>محتوای شبکه‌های اجتماعی</h3><p>ساخت ریلز، تیزر و ویدیوهای کوتاه متناسب با هویت برند.</p></article></div></section>
+<section class="wrap section" id="about"><div class="section-head"><div><h2>درباره استودیو</h2><div class="sub">ترکیب خلاقیت انسانی و ابزارهای هوش مصنوعی</div></div></div><p class="lead">اینجا هر پروژه با شناخت هدف، مخاطب و هویت بصری آن شروع می‌شود. تمرکز من ساخت ویدیوهایی است که فقط زیبا نباشند؛ بلکه پیام را درست و ماندگار منتقل کنند.</p></section>
+<section class="wrap section" id="contact"><div class="contact"><div><h2>برای پروژه بعدی آماده‌ای؟</h2><p>از طریق تلگرام یا اینستاگرام پیام بده، یا درخواست پروژه ثبت کن.</p><div class="social-contact" id="publicSocialLinks"></div></div><button class="btn" onclick="openOrder()">ثبت درخواست پروژه ↗</button></div></section>
+</main><footer><div class="wrap">© <span id="year"></span> AMIRR STUDIO — ساخته‌شده برای نمایش خلاقیت.</div></footer>
+<button class="admin-fab" onclick="openAdmin()">⚙ مدیریت سایت</button>
+
+<div class="modal" id="adminModal"><div class="dialog"><div id="adminContent"></div></div></div>
+<div class="modal" id="orderModal"><div class="dialog"><h2>درخواست همکاری</h2><form id="orderForm"><div class="row"><div class="field"><label>نام شما</label><input name="name" required></div><div class="field"><label>آیدی تلگرام یا اینستاگرام شما (اختیاری)</label><input name="contact" placeholder="مثلاً @your_id"></div></div><div class="row"><div class="field"><label>نوع پروژه</label><select name="type"><option>تولید ویدیو با هوش مصنوعی</option><option>تدوین ویدیو</option><option>ویدیوی تبلیغاتی</option><option>محتوای شبکه‌های اجتماعی</option><option>سایر</option></select></div><div class="field"><label>بودجه تقریبی (اختیاری)</label><input name="budget"></div></div><div class="field"><label>توضیحات پروژه</label><textarea name="details" required></textarea></div><div class="field"><label>فایل مرجع (اختیاری)</label><input name="attachment" type="file"></div><p class="muted">در این نسخه آزمایشی، درخواست و فایل در همین مرورگر ذخیره می‌شود و برای مدیر دیگری ارسال نمی‌شود.</p><div class="actions"><button class="btn">ثبت درخواست</button><button type="button" class="btn ghost" onclick="closeModal('orderModal')">انصراف</button></div></form></div></div>
+<script>
+const DB='amirr_studio_db', STORE='videos'; let db;
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+const getAll=()=>new Promise((res,rej)=>{let r=tx().getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const put=v=>new Promise((res,rej)=>{let r=tx('readwrite').put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)});
+const del=id=>new Promise((res,rej)=>{let r=tx('readwrite').delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)});
+const read=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+let activeCat='همه';
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function renderWorks(){let items=read('works',[]), grid=document.getElementById('workGrid');grid.innerHTML='';let list=items.filter(x=>activeCat==='همه'||x.cat===activeCat);if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">هنوز نمونه‌کاری اضافه نشده است. از بخش مدیریت، اولین ویدیویت را بارگذاری کن.</div>';return}
+for(let x of list){let card=document.createElement('article');card.className='work';let thumb=document.createElement('div');thumb.className='thumb';if(x.videoId){let v=await getVideo(x.videoId);if(v){let el=document.createElement('video');el.src=URL.createObjectURL(v.blob);el.controls=true;el.playsInline=true;el.preload='metadata';thumb.classList.add('has-video');thumb.append(el)}else thumb.innerHTML='<span class="symbol">▶</span>'}else thumb.innerHTML='<span class="symbol">✦</span>';let tag=document.createElement('span');tag.className='tag';tag.textContent=x.cat;thumb.append(tag);let info=document.createElement('div');info.className='work-info';info.innerHTML='<h3>'+safe(x.title)+'</h3><p>'+safe(x.desc)+'</p>';card.append(thumb,info);grid.append(card)}}
+function getVideo(id){return new Promise(res=>{let r=indexedDB.open(DB,1);r.onsuccess=()=>{let q=r.result.transaction(STORE).objectStore(STORE).get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}})}
+document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderWorks()});
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function socialUrl(value,kind){if(!value)return '';let v=value.trim();if(/^https?:\/\//i.test(v))return v;v=v.replace(/^@/,'');return kind==='telegram'?'https://t.me/'+v:'https://www.instagram.com/'+v.replace(/^\/+|\/+$/g,'')+'/'}
+function renderSocialLinks(){let box=document.getElementById('publicSocialLinks');if(!box)return;let x=read('socialLinks',{telegram:'',instagram:''});box.innerHTML=[x.telegram?`<a class="btn ghost small" target="_blank" rel="noopener" href="${safe(socialUrl(x.telegram,'telegram'))}">تلگرام ↗</a>`:'',x.instagram?`<a class="btn ghost small" target="_blank" rel="noopener" href="${safe(socialUrl(x.instagram,'instagram'))}">اینستاگرام ↗</a>`:''].filter(Boolean).join('')}
+function openOrder(){document.getElementById('orderModal').classList.add('show')}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),orders=read('orders',[]);orders.unshift({id:Date.now(),name:f.get('name'),contact:f.get('contact'),type:f.get('type'),budget:f.get('budget'),details:f.get('details'),date:new Date().toLocaleString('fa-IR'),file:f.get('attachment')?.name||''});localStorage.setItem('orders',JSON.stringify(orders));alert('درخواست در همین مرورگر ذخیره شد.');e.target.reset();closeModal('orderModal')});
+function openAdmin(){document.getElementById('adminModal').classList.add('show');adminStart()}
+function adminStart(){let content=document.getElementById('adminContent');if(!localStorage.getItem('adminPass')){content.innerHTML='<h2>راه‌اندازی مدیر سایت</h2><p class="muted">برای اولین ورود، یک رمز عبور مدیر بساز. این رمز فقط روی همین مرورگر ذخیره می‌شود.</p><form id="setupForm"><div class="field"><label>رمز عبور جدید (حداقل ۸ کاراکتر)</label><input type="password" name="pass" minlength="8" required></div><div class="field"><label>تکرار رمز عبور</label><input type="password" name="again" required></div><div class="actions"><button class="btn">ساخت حساب مدیر</button><button type="button" class="btn ghost" onclick="closeModal(\'adminModal\')">بستن</button></div></form>';document.getElementById('setupForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);if(f.get('pass')!==f.get('again'))return alert('رمزها یکسان نیستند.');localStorage.setItem('adminPass',f.get('pass'));adminPanel()};return}
+if(sessionStorage.getItem('adminAuth')==='yes'){adminPanel();return}
+content.innerHTML='<h2>ورود مدیر</h2><p class="muted">برای مدیریت نمونه‌کارها رمز عبور مدیر را وارد کن.</p><form id="loginForm"><div class="field"><label>رمز عبور</label><input type="password" name="pass" required autofocus></div><div class="actions"><button class="btn">ورود به پنل</button><button type="button" class="btn ghost" onclick="closeModal(\'adminModal\')">انصراف</button></div></form>';document.getElementById('loginForm').onsubmit=e=>{e.preventDefault();if(new FormData(e.target).get('pass')===localStorage.getItem('adminPass')){sessionStorage.setItem('adminAuth','yes');adminPanel()}else alert('رمز عبور اشتباه است.')}}
+
+function adminPanel(){
+  let c=document.getElementById('adminContent');
+  let works=read('works',[]), orders=read('orders',[]);
+  c.innerHTML=`
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <div class="admin-brand">
+          <div class="admin-mark">A.</div>
+          <div><strong>STUDIO CONTROL</strong><span>مدیریت AMIRR STUDIO</span></div>
+        </div>
+        <div class="admin-top-actions">
+          <span class="admin-live"><i></i> پنل فعال</span>
+          <button class="admin-icon-btn" id="adminClose" aria-label="بستن">×</button>
+          <button class="btn ghost small" id="logout">خروج مدیر</button>
+        </div>
+      </header>
+      <div class="admin-welcome">
+        <div><span class="admin-kicker">WORKSPACE / OVERVIEW</span><h2>داشبورد مدیریت</h2><p>نمای کلی عملکرد و مدیریت محتوای استودیو</p></div>
+        <div class="admin-date">${new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+      </div>
+      <div class="admin-statgrid">
+        <article class="admin-stat"><span class="admin-stat-icon">▧</span><small>کل نمونه‌کارها</small><b>${works.length}</b><em>پروژه ثبت‌شده</em></article>
+        <article class="admin-stat"><span class="admin-stat-icon">↗</span><small>درخواست‌های همکاری</small><b>${orders.length}</b><em>پیام دریافتی</em></article>
+        <article class="admin-stat"><span class="admin-stat-icon">▤</span><small>دسته‌بندی فعال</small><b>${new Set(works.map(x=>x.cat)).size}</b><em>نوع محتوای منتشرشده</em></article>
+        <article class="admin-stat"><span class="admin-stat-icon">●</span><small>وضعیت پنل</small><b class="admin-online">فعال</b><em>ذخیره‌سازی محلی</em></article>
+      </div>
+      <div class="admin-workspace">
+        <aside class="admin-sidebar">
+          <span class="admin-nav-label">مدیریت</span>
+          <button class="admin-nav active" data-tab="dashboard"><span>⌂</span> نمای کلی</button>
+          <button class="admin-nav" data-tab="works"><span>▧</span> نمونه‌کارها <i>${works.length}</i></button>
+          <button class="admin-nav" data-tab="orders"><span>✉</span> درخواست‌ها <i>${orders.length}</i></button>
+          <span class="admin-nav-label admin-nav-spaced">حساب کاربری</span>
+          <button class="admin-nav" data-tab="social"><span>↗</span> راه‌های ارتباطی</button>
+          <button class="admin-nav" data-tab="security"><span>⌑</span> امنیت و رمز عبور</button>
+          <div class="admin-sidebar-note"><b>AMIRR STUDIO</b><small>CREATIVE CONTROL PANEL · V2</small></div>
+        </aside>
+        <section class="admin-main" id="adminTab"></section>
+      </div>
+      <footer class="admin-footnote"><span>● فضای مدیریت محلی</span><span>اطلاعات فقط در همین مرورگر ذخیره می‌شوند؛ برای دسترسی چنددستگاهی به سرور نیاز است.</span></footer>
+    </div>`;
+  document.getElementById('logout').onclick=()=>{sessionStorage.removeItem('adminAuth');adminStart()};
+  document.getElementById('adminClose').onclick=()=>closeModal('adminModal');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+    showTab(b.dataset.tab);
+  });
+  showTab('dashboard');
+}
+function showTab(tab){
+  let el=document.getElementById('adminTab');
+  if(tab==='dashboard'){
+    let w=read('works',[]),o=read('orders',[]);
+    let cats={};w.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+1);
+    let categoryRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+    el.innerHTML=`
+      <div class="admin-section-head"><div><span class="admin-kicker">OVERVIEW</span><h3>خلاصه فعالیت</h3><p>آخرین وضعیت محتوای سایت را از این بخش دنبال کن.</p></div><button class="btn admin-primary" id="quickAdd">＋ افزودن نمونه‌کار</button></div>
+      <div class="admin-overview-grid">
+        <article class="admin-panel-card"><div class="admin-card-head"><div><b>آخرین نمونه‌کارها</b><small>آخرین موارد اضافه‌شده به سایت</small></div><button class="admin-text-btn" id="seeWorks">مشاهده همه ←</button></div>
+          ${w.length?w.slice(0,4).map(x=>`<div class="admin-recent"><span class="admin-recent-thumb">▶</span><div><b>${safe(x.title)}</b><small>${safe(x.cat)}</small></div><span class="admin-recent-status">ثبت‌شده</span></div>`).join(''):'<div class="admin-empty">هنوز نمونه‌کاری اضافه نشده است.</div>'}
+        </article>
+        <article class="admin-panel-card"><div class="admin-card-head"><div><b>ترکیب دسته‌بندی‌ها</b><small>تعداد پروژه در هر دسته</small></div></div>
+          ${categoryRows.length?categoryRows.map(([name,count])=>`<div class="admin-category-row"><div><span>${safe(name)}</span><b>${count}</b></div><div class="admin-meter"><i style="width:${Math.max(8,Math.round(count/w.length*100))}%"></i></div></div>`).join(''):'<div class="admin-empty">با افزودن نمونه‌کار، آمار دسته‌ها اینجا نمایش داده می‌شود.</div>'}
+        </article>
+      </div>
+      <article class="admin-panel-card admin-inbox-card"><div class="admin-card-head"><div><b>درخواست‌های اخیر</b><small>پیام‌های ثبت‌شده از فرم همکاری</small></div><button class="admin-text-btn" id="seeOrders">مشاهده درخواست‌ها ←</button></div>
+      ${o.length?o.slice(0,3).map(x=>`<div class="admin-recent"><span class="admin-inbox-icon">✉</span><div><b>${safe(x.name)} · ${safe(x.type)}</b><small>${safe(x.contact)} — ${safe(x.date)}</small></div><span class="admin-recent-status">دریافت‌شده</span></div>`).join(''):'<div class="admin-empty">درخواستی ثبت نشده است.</div>'}</article>`;
+    document.getElementById('quickAdd').onclick=()=>{setAdminTab('works')};
+    document.getElementById('seeWorks').onclick=()=>setAdminTab('works');
+    document.getElementById('seeOrders').onclick=()=>setAdminTab('orders');
+  }else if(tab==='works'){
+    let w=read('works',[]);
+    el.innerHTML=`
+      <div class="admin-section-head"><div><span class="admin-kicker">PORTFOLIO MANAGER</span><h3>مدیریت نمونه‌کارها</h3><p>ویدیوهای جدید را اضافه کن یا موارد قبلی را مدیریت کن.</p></div><span class="admin-count">${w.length} پروژه</span></div>
+      <div class="admin-upload-card">
+        <div class="admin-upload-title"><span>＋</span><div><b>افزودن پروژه جدید</b><small>اطلاعات پروژه و فایل ویدیویی را وارد کن.</small></div></div>
+        <form id="addWork" class="admin-upload-form">
+          <div class="row"><div class="field"><label>عنوان پروژه</label><input name="title" placeholder="مثلاً تیزر معرفی محصول" required></div><div class="field"><label>دسته‌بندی</label><select name="cat"><option>تبلیغاتی</option><option>سینمایی</option><option>شبکه‌های اجتماعی</option><option>هوش مصنوعی</option><option>موشن گرافی</option></select></div></div>
+          <div class="field"><label>توضیح کوتاه</label><textarea name="desc" placeholder="درباره ایده یا سبک اجرای پروژه بنویس..."></textarea></div>
+          <label class="admin-file-drop"><input type="file" name="video" accept="video/*" required><span class="admin-file-icon">⇧</span><b>برای انتخاب ویدیو کلیک کن</b><small>فرمت‌های ویدیویی مجاز · فایل روی همین مرورگر ذخیره می‌شود</small><em id="adminFileName">هنوز فایلی انتخاب نشده</em></label>
+          <div class="admin-form-actions"><span>پیش از ثبت، عنوان و دسته‌بندی را بررسی کن.</span><button class="btn admin-primary">ذخیره و انتشار نمونه‌کار</button></div>
+        </form>
+      </div>
+      <div class="admin-list-heading"><div><h3>فهرست نمونه‌کارها</h3><p>مدیریت محتوای منتشرشده در صفحه اصلی</p></div><label class="admin-search">⌕ <input id="workSearch" placeholder="جست‌وجوی پروژه..."></label></div>
+      <div class="admin-list" id="workAdminList"></div>`;
+    const fileInput=document.querySelector('#addWork input[name="video"]');
+    fileInput.onchange=()=>document.getElementById('adminFileName').textContent=fileInput.files[0]?.name||'هنوز فایلی انتخاب نشده';
+    document.getElementById('addWork').onsubmit=async e=>{
+      e.preventDefault();let f=new FormData(e.target),file=f.get('video');
+      if(!file||!file.size)return;
+      let id='v'+Date.now();
+      try{
+        await put({id,blob:file,name:file.name});
+        let arr=read('works',[]);
+        arr.unshift({id:Date.now(),title:f.get('title'),cat:f.get('cat'),desc:f.get('desc'),videoId:id});
+        localStorage.setItem('works',JSON.stringify(arr));
+        renderWorks();showTab('works');adminPanelRefreshStats();
+      }catch(err){alert('فضای ذخیره‌سازی مرورگر کافی نیست. ویدیو را فشرده کن یا از فضای ابری استفاده کن.')}
+    };
+    const list=document.getElementById('workAdminList');
+    const draw=(query='')=>{
+      let filtered=read('works',[]).filter(x=>(x.title+' '+x.cat+' '+(x.desc||'')).toLowerCase().includes(query.toLowerCase()));
+      list.innerHTML='';
+      if(!filtered.length){list.innerHTML='<div class="admin-empty">موردی برای نمایش پیدا نشد.</div>';return}
+      filtered.forEach(x=>{
+        let d=document.createElement('div');d.className='admin-project-row';
+        d.innerHTML=`<div class="admin-project-preview">▶</div><div class="admin-project-info"><b>${safe(x.title)}</b><small>${safe(x.cat)} · ${safe(x.desc||'بدون توضیح')}</small></div><span class="admin-project-badge">منتشرشده</span><button class="danger" data-del="${x.id}">حذف</button>`;
+        list.append(d);
+      });
+      list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+        if(!confirm('این نمونه‌کار از سایت حذف شود؟'))return;
+        let arr=read('works',[]),x=arr.find(y=>y.id==b.dataset.del);
+        if(x?.videoId)await del(x.videoId);
+        localStorage.setItem('works',JSON.stringify(arr.filter(y=>y.id!=b.dataset.del)));
+        renderWorks();showTab('works');adminPanelRefreshStats();
+      });
+    };
+    draw();
+    document.getElementById('workSearch').oninput=e=>draw(e.target.value);
+  }else if(tab==='orders'){
+    let orders=read('orders',[]);
+    el.innerHTML=`<div class="admin-section-head"><div><span class="admin-kicker">CLIENT MESSAGES</span><h3>درخواست‌های همکاری</h3><p>پیام‌های ثبت‌شده از فرم تماس سایت.</p></div><span class="admin-count">${orders.length} درخواست</span></div><div class="admin-list" id="orderAdminList"></div>`;
+    const list=document.getElementById('orderAdminList');
+    if(!orders.length){list.innerHTML='<div class="admin-empty">هنوز درخواستی ثبت نشده است.</div>';return}
+    orders.forEach(o=>{
+      let d=document.createElement('article');d.className='admin-order-card';
+      d.innerHTML=`<div class="admin-order-top"><div><b>${safe(o.name)}</b><span>${safe(o.type)}</span></div><small>${safe(o.date)}</small></div>${o.contact?`<div class="admin-order-contact">آیدی تماس: ${safe(o.contact)}</div>`:''}<p>${safe(o.details)}</p><div class="admin-order-meta"><span>بودجه: ${safe(o.budget||'اعلام نشده')}</span><span>فایل مرجع: ${safe(o.file||'ندارد')}</span></div><button class="danger" data-order="${o.id}">حذف درخواست</button>`;
+      list.append(d);
+    });
+    list.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>{
+      if(!confirm('این درخواست حذف شود؟'))return;
+      localStorage.setItem('orders',JSON.stringify(read('orders',[]).filter(o=>o.id!=b.dataset.order)));
+      adminPanel();
+    });
+  }else if(tab==='social'){
+    let social=read('socialLinks',{telegram:'',instagram:''});
+    el.innerHTML=`<div class="admin-section-head"><div><span class="admin-kicker">SOCIAL CONTACT</span><h3>راه‌های ارتباطی</h3><p>آیدی شبکه‌های اجتماعی را وارد کن تا در بخش تماس سایت نمایش داده شوند.</p></div></div><div class="admin-security-card"><form id="socialForm"><div class="field"><label>آیدی تلگرام</label><input name="telegram" value="${safe(social.telegram||'')}" placeholder="مثلاً @your_id یا لینک تلگرام"></div><div class="field"><label>آیدی یا لینک اینستاگرام</label><input name="instagram" value="${safe(social.instagram||'')}" placeholder="مثلاً @your_page یا لینک پروفایل"></div><button class="btn admin-primary">ذخیره راه‌های ارتباطی</button></form><p class="muted">با ذخیره اطلاعات، لینک‌های ارتباطی در بخش تماس سایت نمایش داده می‌شوند.</p></div>`;
+    document.getElementById('socialForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);localStorage.setItem('socialLinks',JSON.stringify({telegram:f.get('telegram').trim(),instagram:f.get('instagram').trim()}));renderSocialLinks();alert('راه‌های ارتباطی ذخیره شد.');};
+  }else{
+    el.innerHTML=`<div class="admin-section-head"><div><span class="admin-kicker">ACCOUNT SETTINGS</span><h3>امنیت و رمز عبور</h3><p>رمز ورود پنل مدیریت را تغییر بده.</p></div></div><div class="admin-security-card"><div class="admin-security-symbol">⌑</div><h4>تغییر رمز مدیر</h4><p>برای امنیت بیشتر از رمز عبور قوی و غیرتکراری استفاده کن.</p><form id="changePass"><div class="field"><label>رمز فعلی</label><input type="password" name="old" required></div><div class="field"><label>رمز جدید (حداقل ۸ کاراکتر)</label><input type="password" name="new" minlength="8" required></div><div class="field"><label>تکرار رمز جدید</label><input type="password" name="again" minlength="8" required></div><button class="btn admin-primary">به‌روزرسانی رمز عبور</button></form></div><div class="admin-warning">توجه: این نسخه هنوز به سرور متصل نیست. رمز و اطلاعات در مرورگر فعلی نگهداری می‌شوند و جایگزین احراز هویت امن سمت سرور نیستند.</div>`;
+    document.getElementById('changePass').onsubmit=e=>{
+      e.preventDefault();let f=new FormData(e.target);
+      if(f.get('old')!==localStorage.getItem('adminPass'))return alert('رمز فعلی اشتباه است.');
+      if(f.get('new')!==f.get('again'))return alert('تکرار رمز جدید مطابقت ندارد.');
+      localStorage.setItem('adminPass',f.get('new'));alert('رمز عبور تغییر کرد.');e.target.reset();
+    };
+  }
+}
+function setAdminTab(tab){
+  document.querySelectorAll('.admin-nav').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+  showTab(tab);
+}
+function adminPanelRefreshStats(){
+  // Refresh the dashboard counters without interrupting the active editor.
+  let shell=document.querySelector('.admin-shell');
+  if(!shell)return;
+  let works=read('works',[]),orders=read('orders',[]);
+  let stats=shell.querySelectorAll('.admin-stat b');
+  if(stats[0])stats[0].textContent=works.length;
+  if(stats[1])stats[1].textContent=orders.length;
+  if(stats[2])stats[2].textContent=new Set(works.map(x=>x.cat)).size;
+  let navWorks=shell.querySelector('[data-tab="works"] i'),navOrders=shell.querySelector('[data-tab="orders"] i');
+  if(navWorks)navWorks.textContent=works.length;
+  if(navOrders)navOrders.textContent=orders.length;
+}
+document.getElementById('year').textContent=new Date().getFullYear();renderSocialLinks();
+openDB().then(renderWorks).catch(()=>{document.getElementById('workGrid').innerHTML='<div class="empty">مرورگر اجازه ذخیره ویدیو را نداده است.</div>'});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+</script></body></html>
